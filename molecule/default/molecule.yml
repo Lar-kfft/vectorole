@@ -1,0 +1,13 @@
+---
+driver:
+  name: podman
+platforms:
+  - name: instance
+    image: ubuntu:22.04
+provisioner:
+  name: ansible
+  config_options:
+    defaults:
+      ALLOW_BROKEN_CONDITIONALS: true
+verifier:
+  name: ansible

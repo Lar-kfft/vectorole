@@ -1,0 +1,24 @@
+---
+- name: Verify
+  hosts: all
+  tasks:
+    - name: Check vector config directory exists
+      ansible.builtin.stat:
+        path: /etc/vector
+      register: vector_config_dir
+
+    - name: Assert vector config directory is present
+      ansible.builtin.assert:
+        that:
+          - vector_config_dir.stat.exists
+          - vector_config_dir.stat.isdir
+
+    - name: Check vector config file exists
+      ansible.builtin.stat:
+        path: /etc/vector/vector.toml
+      register: vector_config_file
+
+    - name: Assert vector config file is present
+      ansible.builtin.assert:
+        that:
+          - vector_config_file.stat.exists
